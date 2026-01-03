@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Desbloquear Resultado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+<h2>Resultado Bloqueado</h2>
+
+<p>
+Para acessar a análise detalhada da triagem, é necessário realizar um pagamento único.
+Esse valor ajuda a manter e melhorar esta ferramenta educativa.
+</p>
+
+<p class="price">Valor: R$ 9,99</p>
+
+<div class="terms">
+<label>
+<input type="checkbox" id="termos">
+Declaro que entendo que este questionário é educativo, não possui finalidade diagnóstica
+e não substitui avaliação profissional.
+</label>
+</div>
+
+<br>
+<button class="btn" onclick="pagar()">Pagar e liberar resultado</button>
+
+<p class="footer-note">
+Após a confirmação do pagamento pelo Mercado Pago, você será redirecionado automaticamente
+para a página com o resultado.
+</p>
+
+<script>
+function pagar() {
+  if (!document.getElementById("termos").checked) {
+    alert("É necessário aceitar os termos para prosseguir.");
+    return;
+  }
+  window.location.href = "https://www.mercadopago.com.br/checkout/v1/payment/redirect/35538782-b22a-4ecb-86e8-0bda2ca5bf8f/payment-option-form/?source=link&preference-id=458668909-7c027914-15b4-4014-b75a-0a487d24dc5a&router-request-id=bbf68a54-08b7-4f32-b17c-dd4d657219a1&p=570a057a88f2b08950eb2bcf7461d312";
+}
+</script>
+
+</div>
+</body>
+</html>
